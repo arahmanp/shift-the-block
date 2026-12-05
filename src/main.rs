@@ -27,6 +27,8 @@ use crossterm::{
 };
 use ratatui::{Terminal, backend::CrosstermBackend, widgets::Paragraph};
 
+mod color_list;
+
 fn main() -> io::Result<()> {
     terminal::enable_raw_mode()?;
 
