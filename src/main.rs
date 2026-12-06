@@ -9,9 +9,9 @@
 //! becomes very lightweight even the oldest computer can run this game, I guarantee it! Especially 
 //! this game is built 100% in Rust, make it much safer and faster.
 //! 
-//! Btw, This game is built by an unexperienced, noob, and boring programmer, Andhika Rahman, in his 
+//! This game is built by an unexperienced, noob, and boring programmer, Andhika Rahman, in his 
 //! free time. He built this game mainly to improve his Rust programming skill (yes, he's still learning now). 
-//! So, you may find bugs or feel bad experience in this game. Don't worry! Just send your feedback 
+//! So, you may find bugs or feel bad experience in this game. But don't worry! Just send your feedback 
 //! and he will (probably, mostly won't) fix all of them.
 //! 
 //! Oh ya, last note, since this is basically a learning project, **I don't use AI at all in this project.** 
