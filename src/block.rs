@@ -1,5 +1,5 @@
 //! The `Block` component.
-//! 
+//!
 //! Here I define the main component of this game, the `Block`.
 
 use ratatui::{
@@ -12,15 +12,15 @@ use ratatui::{
 use crate::color_list::COLOR_LIST;
 
 /// The struct implementation of `Block` component.
-/// 
-/// `Block` is a rectangle in the game that can be controlled by the player. Size of a block is defined by `start` and `end` 
-/// tuple, which describe the top-left and bottom-right coordinate of the block. The move direction 
-/// is defined by `direction`, `1` if block moves to the right and `-1` if moves to the left. A block also has 
-/// its own color (defined by `color`), which will be determined at the first time a block is created. Block's color will be determined 
+///
+/// `Block` is a rectangle in the game that can be controlled by the player. Size of a block is defined by `start` and `end`
+/// tuple, which describe the top-left and bottom-right coordinate of the block. The move direction
+/// is defined by `direction`, `1` if block moves to the right and `-1` if moves to the left. A block also has
+/// its own color (defined by `color`), which will be determined at the first time a block is created. Block's color will be determined
 /// randomly.
-/// 
-/// As you can see, `GameBlock` is used for struct's name instead of `Block` in the actual implementation. 
-/// This is to avoid name conflict with `Block` from Ratatui. If you read this game documentation 
+///
+/// As you can see, `GameBlock` is used for struct's name instead of `Block` in the actual implementation.
+/// This is to avoid name conflict with `Block` from Ratatui. If you read this game documentation
 /// and found term `Block`, it refers to `GameBlock`.
 pub struct GameBlock {
     /// The top-left coordinate of the block.
@@ -38,10 +38,10 @@ pub struct GameBlock {
 
 impl GameBlock {
     /// A constructor. Return a new block.
-    /// 
-    /// The `start` and `end` coordinate for the block is provided via method's parameter. So, you must 
-    /// explicitly define those coordinates everytime you create a new block. The `direction` is set to `1` 
-    /// by default, it means a new block always move to the right. The block's `color` will be determined randomly 
+    ///
+    /// The `start` and `end` coordinate for the block is provided via method's parameter. So, you must
+    /// explicitly define those coordinates everytime you create a new block. The `direction` is set to `1`
+    /// by default, it means a new block always move to the right. The block's `color` will be determined randomly
     /// using `COLOR_LIST` array, which contains all available colors.
     pub fn new(start: (u16, u16), end: (u16, u16)) -> Self {
         let color_index = fastrand::usize(..COLOR_LIST.len());
@@ -56,9 +56,9 @@ impl GameBlock {
     }
 
     /// A method to move a block one character to its direction.
-    /// 
-    /// Everytime this method is called, it will move the block one character to its direction. If 
-    /// a block is touching the board edges, it will invert its direction, so it will never go outside 
+    ///
+    /// Everytime this method is called, it will move the block one character to its direction. If
+    /// a block is touching the board edges, it will invert its direction, so it will never go outside
     /// of the board.
     pub fn shift(&mut self, board_width: u16) {
         let start_x = self.start.0;
