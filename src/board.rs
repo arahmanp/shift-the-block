@@ -64,6 +64,15 @@ impl Board {
     /// intersection will be erased, and the new block will be created with width equal to the intersection length.
     pub fn place_block(&mut self) -> f64 {
         if self.blocks.len() == 1 {
+            let current_block = self.blocks.last().unwrap();
+
+            let new_block = GameBlock::new(
+                (0, current_block.start().1 + BLOCK_HEIGHT),
+                (self.width / 2 - 1, current_block.end().1 + BLOCK_HEIGHT),
+            );
+
+            self.blocks.push(new_block);
+            
             return 0.0;
         }
 
