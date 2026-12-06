@@ -22,7 +22,6 @@ use crate::color_list::COLOR_LIST;
 /// As you can see, `GameBlock` is used for struct's name instead of `Block` in the actual implementation. 
 /// This is to avoid name conflict with `Block` from Ratatui. If you read this game documentation 
 /// and found term `Block`, it refers to `GameBlock`.
-#[derive(Debug, Clone, Copy)]
 pub struct GameBlock {
     /// The top-left coordinate of the block.
     start: (u16, u16),
