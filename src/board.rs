@@ -12,8 +12,8 @@ use crate::block::GameBlock;
 const BLOCK_HEIGHT: u16 = 2;
 
 /// The struct implementation of `Board` component.
-/// 
-/// `Board` is a component that contains all blocks in the game. It has fixed width and height, and cannot be changed from 
+///
+/// `Board` is a component that contains all blocks in the game. It has fixed width and height, and cannot be changed from
 /// inside the game. `Board` also has a vector that contains all blocks (`Vec<GameBlock>`).
 pub struct Board {
     /// Width of the board.
@@ -28,9 +28,9 @@ pub struct Board {
 
 impl Board {
     /// A constructor. Return a new board.
-    /// 
-    /// It returns a new board with width and height provided by the parameter. It also creates the first 
-    /// block with width equal to board width divided by 2 and height defined by `BLOCK_HEIGHT`, and 
+    ///
+    /// It returns a new board with width and height provided by the parameter. It also creates the first
+    /// block with width equal to board width divided by 2 and height defined by `BLOCK_HEIGHT`, and
     /// places it to the bottom of the board.
     pub fn new(width: u16, height: u16) -> Self {
         let mut blocks: Vec<GameBlock> = Vec::new();
@@ -51,16 +51,16 @@ impl Board {
     }
 
     /// A method to do block placement operation. Returns the penalty of this operation.
-    /// 
+    ///
     /// There are 3 possibilities of placement operation:
     /// - **If there is only 1 block in the board:** Returns `penalty = 0.0`.
-    /// - **If there are 2 or more blocks, and the most top block intersects with block below it:** 
-    /// Returns `penalty = Loss / len(B)`, where `len(B)` is the width of the most top block and 
+    /// - **If there are 2 or more blocks, and the most top block intersects with block below it:**
+    /// Returns `penalty = Loss / len(B)`, where `len(B)` is the width of the most top block and
     /// `Loss = len(B) - len(intersection)`.
-    /// - **If there are 2 or more blocks, and the most top block doesn't intersect with block below it:** 
+    /// - **If there are 2 or more blocks, and the most top block doesn't intersect with block below it:**
     /// Returns `penalty = 1.0` and player is lost.
-    /// 
-    /// If penalty is not 1.0 (aka. player is not lost), the part of the most top block which is outside the 
+    ///
+    /// If penalty is not 1.0 (aka. player is not lost), the part of the most top block which is outside the
     /// intersection will be erased, and the new block will be created with width equal to the intersection length.
     pub fn place_block(&mut self) -> f64 {
         if self.blocks.len() == 1 {
@@ -70,7 +70,8 @@ impl Board {
         let current_block = self.blocks.last().unwrap();
         let prev_block = self.blocks.iter().rev().nth(1).unwrap();
 
-        let (start_current_block, end_current_block) = (current_block.start().0, current_block.end().0);
+        let (start_current_block, end_current_block) =
+            (current_block.start().0, current_block.end().0);
         let (start_prev_block, end_prev_block) = (prev_block.start().0, prev_block.end().0);
 
         let left = cmp::max(start_current_block, start_prev_block);
