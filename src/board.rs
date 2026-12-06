@@ -67,32 +67,32 @@ impl Board {
             return 0.0;
         }
 
-        let b1 = self.blocks.last().unwrap();
-        let b2 = self.blocks.iter().rev().nth(1).unwrap();
+        let current_block = self.blocks.last().unwrap();
+        let prev_block = self.blocks.iter().rev().nth(1).unwrap();
 
-        let (start_b1, end_b1) = (b1.start().0, b1.end().0);
-        let (start_b2, end_b2) = (b2.start().0, b2.end().0);
+        let (start_current_block, end_current_block) = (current_block.start().0, current_block.end().0);
+        let (start_prev_block, end_prev_block) = (prev_block.start().0, prev_block.end().0);
 
-        let left = cmp::max(start_b1, start_b2);
-        let right = cmp::min(end_b1, end_b2);
+        let left = cmp::max(start_current_block, start_prev_block);
+        let right = cmp::min(end_current_block, end_prev_block);
 
         if right < left {
             return 1.0;
         }
 
-        let b1_len = end_b1 - start_b1 + 1;
+        let current_block_len = end_current_block - start_current_block + 1;
         let intersection_len = right - left + 1;
-        let loss = b1_len - intersection_len;
-        let penalty = loss as f64 / b1_len as f64;
+        let loss = current_block_len - intersection_len;
+        let penalty = loss as f64 / current_block_len as f64;
 
-        let b1 = self.blocks.last_mut().unwrap();
+        let current_block = self.blocks.last_mut().unwrap();
 
-        b1.start_mut().0 = left;
-        b1.end_mut().0 = right;
+        current_block.start_mut().0 = left;
+        current_block.end_mut().0 = right;
 
         let new_block = GameBlock::new(
-            (0, b1.start().1 + BLOCK_HEIGHT),
-            (intersection_len - 1, b1.end().1 + BLOCK_HEIGHT),
+            (0, current_block.start().1 + BLOCK_HEIGHT),
+            (intersection_len - 1, current_block.end().1 + BLOCK_HEIGHT),
         );
 
         self.blocks.push(new_block);
