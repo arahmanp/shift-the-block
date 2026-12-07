@@ -31,6 +31,7 @@ mod color_list;
 mod block;
 mod board;
 mod player;
+mod game;
 
 fn main() -> io::Result<()> {
     terminal::enable_raw_mode()?;
