@@ -1,4 +1,4 @@
-//! List of colors used for block's color.
+//! # List of colors used for block's color.
 //!
 //! Here I define a list of colors that will be used for block's color. There are
 //! total 15 colors from Ratatui. I exclude black color, because it mostly can't

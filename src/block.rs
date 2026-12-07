@@ -1,4 +1,4 @@
-//! The `Block` component.
+//! # The `Block` component.
 //!
 //! Here I implement the main component of this game, the `Block`.
 

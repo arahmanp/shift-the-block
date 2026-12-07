@@ -1,4 +1,4 @@
-//! The `Player` component.
+//! # The `Player` component.
 //!
 //! Here I implement the `Player` component.
 

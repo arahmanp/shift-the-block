@@ -1,4 +1,4 @@
-//! The `Board` component.
+//! # The `Board` component.
 //!
 //! Here I implement the `Board` component.
 
