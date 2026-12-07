@@ -3,7 +3,7 @@
 //! This is a game where you need to place blocks to create a tower of blocks as high as possible! 
 //! But it's not as easy as you think, the block moves faster everytime you placed a block! 
 //! In other words, higher tower you made, harder for you to place new block. Beat this game if 
-//! you're a Pro :).
+//! you're a Pro 😏.
 //! 
 //! This is a terminal-based game, so the game run entirely in your terminal! No GUI at all. So it 
 //! becomes very lightweight even the oldest computer can run this game, I guarantee it! Especially 
