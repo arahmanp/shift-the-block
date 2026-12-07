@@ -68,7 +68,7 @@ impl Board {
 
             let new_block = GameBlock::new(
                 (0, current_block.start().1 + BLOCK_HEIGHT),
-                (self.width / 2 - 1, current_block.end().1 + BLOCK_HEIGHT),
+                (current_block.end().0, current_block.end().1 + BLOCK_HEIGHT),
             );
 
             self.blocks.push(new_block);
