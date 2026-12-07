@@ -58,7 +58,7 @@ impl GameBlock {
     /// A method to move a block one character to its direction.
     ///
     /// Everytime this method is called, it will move the block one character to its direction. If
-    /// a block is touching the board edges, it will invert its direction, so it will never go outside
+    /// a block is touching the board edges, it will invert its direction, so it will never goes outside
     /// of the board.
     pub fn shift(&mut self, board_width: u16) {
         let start_x = self.start.0;
