@@ -30,6 +30,7 @@ use ratatui::{Terminal, backend::CrosstermBackend, widgets::Paragraph};
 mod color_list;
 mod block;
 mod board;
+mod player;
 
 fn main() -> io::Result<()> {
     terminal::enable_raw_mode()?;
