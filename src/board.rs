@@ -8,6 +8,8 @@ use ratatui::{buffer::Buffer, layout::Rect, widgets::WidgetRef};
 
 use crate::block::GameBlock;
 
+const BLOCK_HEIGHT: u16 = 3;
+
 /// The struct implementation of `Board` component.
 ///
 /// `Board` is a component that contains all blocks in the game. It has fixed width and height, and cannot be changed from
@@ -31,7 +33,7 @@ impl Board {
     /// places it to the bottom of the board.
     pub fn new(width: u16, height: u16) -> Self {
         let mut blocks: Vec<GameBlock> = Vec::new();
-        let first_block = GameBlock::new((0, height - 2), (width / 2 - 1, height - 1));
+        let first_block = GameBlock::new((0, height - BLOCK_HEIGHT), (width / 2 - 1, height - 1));
 
         blocks.push(first_block);
 
@@ -64,8 +66,8 @@ impl Board {
             let current_block = self.blocks.last().unwrap();
 
             let new_block = GameBlock::new(
-                (0, current_block.start().1 + 2),
-                (current_block.end().0, current_block.end().1 + 2),
+                (0, current_block.start().1 + BLOCK_HEIGHT),
+                (current_block.end().0, current_block.end().1 + BLOCK_HEIGHT),
             );
 
             self.blocks.push(new_block);
@@ -98,8 +100,8 @@ impl Board {
         current_block.end_mut().0 = right;
 
         let new_block = GameBlock::new(
-            (0, current_block.start().1 + 2),
-            (intersection_len - 1, current_block.end().1 + 2),
+            (0, current_block.start().1 + BLOCK_HEIGHT),
+            (intersection_len - 1, current_block.end().1 + BLOCK_HEIGHT),
         );
 
         self.blocks.push(new_block);
