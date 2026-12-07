@@ -1,6 +1,6 @@
 //! The `Board` component.
 //!
-//! Here I define the `Board` component.
+//! Here I implement the `Board` component.
 
 use std::cmp;
 

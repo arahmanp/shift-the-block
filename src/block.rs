@@ -1,6 +1,6 @@
 //! The `Block` component.
 //!
-//! Here I define the main component of this game, the `Block`.
+//! Here I implement the main component of this game, the `Block`.
 
 use ratatui::{
     buffer::Buffer,
