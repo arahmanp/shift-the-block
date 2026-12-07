@@ -1,10 +1,8 @@
 //! # The `Player` component.
 //!
-//! Here I implement the `Player` component.
+//! `Player` is someone who is playing the game. It has only 1 property: a `score`, which represents current player's score.
 
 /// The struct implementation of `Player` component.
-///
-/// `Player` is someone who is playing the game. It has only 1 property: a `score`, which represents current player's score.
 pub struct Player {
     /// Current player's score.
     ///

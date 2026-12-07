@@ -1,6 +1,10 @@
 //! # The `Block` component.
 //!
-//! Here I implement the main component of this game, the `Block`.
+//! `Block` is a rectangle in the game that can be controlled by the player. Size of a block is defined by `start` and `end`
+//! tuple, which describe the top-left and bottom-right coordinate of the block. The move direction
+//! is defined by `direction`, `1` if block moves to the right and `-1` if moves to the left. A block also has
+//! its own color (defined by `color`), which will be determined at the first time a block is created. Block's color will be determined
+//! randomly.
 
 use ratatui::{
     buffer::Buffer,
@@ -12,12 +16,6 @@ use ratatui::{
 use crate::color_list::COLOR_LIST;
 
 /// The struct implementation of `Block` component.
-///
-/// `Block` is a rectangle in the game that can be controlled by the player. Size of a block is defined by `start` and `end`
-/// tuple, which describe the top-left and bottom-right coordinate of the block. The move direction
-/// is defined by `direction`, `1` if block moves to the right and `-1` if moves to the left. A block also has
-/// its own color (defined by `color`), which will be determined at the first time a block is created. Block's color will be determined
-/// randomly.
 ///
 /// As you can see, `GameBlock` is used for struct's name instead of `Block` in the actual implementation.
 /// This is to avoid name conflict with `Block` from Ratatui. If you read this game documentation

@@ -1,6 +1,7 @@
 //! # The `Board` component.
 //!
-//! Here I implement the `Board` component.
+//! `Board` is a component that contains all blocks in the game. It has fixed width and height, and cannot be changed from
+//! inside the game. `Board` also has a vector that contains all blocks (`Vec<GameBlock>`).
 
 use std::cmp;
 
@@ -8,12 +9,10 @@ use ratatui::{buffer::Buffer, layout::Rect, widgets::WidgetRef};
 
 use crate::block::GameBlock;
 
+/// Height of each block.
 const BLOCK_HEIGHT: u16 = 3;
 
 /// The struct implementation of `Board` component.
-///
-/// `Board` is a component that contains all blocks in the game. It has fixed width and height, and cannot be changed from
-/// inside the game. `Board` also has a vector that contains all blocks (`Vec<GameBlock>`).
 pub struct Board {
     /// Width of the board.
     width: u16,
