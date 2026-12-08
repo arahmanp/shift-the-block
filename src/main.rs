@@ -19,13 +19,15 @@
 //! 
 //! Happy playing!!
 
-use std::{io, time::Duration};
+use std::{io, thread::sleep, time::Duration};
 
 use crossterm::{
-    event::{self, Event, KeyCode, KeyEventKind},
+    event::{self},
     execute, terminal,
 };
-use ratatui::{Terminal, backend::CrosstermBackend, widgets::Paragraph};
+use ratatui::{Terminal, backend::CrosstermBackend};
+
+use crate::game::Game;
 
 mod color_list;
 mod block;
@@ -42,24 +44,22 @@ fn main() -> io::Result<()> {
     let backend = CrosstermBackend::new(stdout);
     let mut terminal = Terminal::new(backend)?;
 
-    loop {
-        terminal.draw(|frame| {
-            let area = frame.area();
+    let mut game = Game::init();
 
-            let widget = Paragraph::new("Hello, world!");
+    while game.is_running() {
+        terminal.draw(|frame| game.ui(frame))?;
 
-            frame.render_widget(widget, area);
-        })?;
+        game.update_state();
 
-        if event::poll(Duration::from_millis(100))? {
-            if let Event::Key(k) = event::read()?
-                && k.kind == KeyEventKind::Press
-                && k.code == KeyCode::Char('q')
-            {
-                break;
-            }
+        if event::poll(Duration::from_millis(0))? {
+            let event = event::read()?;
+            game.handle_event(event);
         }
+
+        sleep(Duration::from_millis(game.frame_delay()));
     }
+
+    sleep(Duration::from_millis(5000));
 
     terminal::disable_raw_mode()?;
 

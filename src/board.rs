@@ -65,8 +65,8 @@ impl Board {
             let current_block = self.blocks.last().unwrap();
 
             let new_block = GameBlock::new(
-                (0, current_block.start().1 + BLOCK_HEIGHT),
-                (current_block.end().0, current_block.end().1 + BLOCK_HEIGHT),
+                (0, current_block.start().1 - BLOCK_HEIGHT),
+                (current_block.end().0 - current_block.start().0, current_block.end().1 - BLOCK_HEIGHT),
             );
 
             self.blocks.push(new_block);
@@ -99,8 +99,8 @@ impl Board {
         current_block.end_mut().0 = right;
 
         let new_block = GameBlock::new(
-            (0, current_block.start().1 + BLOCK_HEIGHT),
-            (intersection_len - 1, current_block.end().1 + BLOCK_HEIGHT),
+            (0, current_block.start().1 - BLOCK_HEIGHT),
+            (intersection_len - 1, current_block.end().1 - BLOCK_HEIGHT),
         );
 
         self.blocks.push(new_block);
