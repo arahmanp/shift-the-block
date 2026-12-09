@@ -81,12 +81,12 @@ impl GameBlock {
         self.end
     }
 
-    /// A method to get mutable reference to the `start`coordinate
+    /// A method to get mutable reference to the `start` coordinate
     pub fn start_mut(&mut self) -> &mut (u16, u16) {
         &mut self.start
     }
 
-    /// A method to get mutable reference to the `end`coordinate
+    /// A method to get mutable reference to the `end` coordinate
     pub fn end_mut(&mut self) -> &mut (u16, u16) {
         &mut self.start
     }
