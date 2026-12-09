@@ -51,12 +51,10 @@ fn main() -> io::Result<()> {
 
         game.update_state();
 
-        if event::poll(Duration::from_millis(0))? {
+        if event::poll(Duration::from_millis(game.frame_delay()))? {
             let event = event::read()?;
             game.handle_event(event);
         }
-
-        sleep(Duration::from_millis(game.frame_delay()));
     }
 
     terminal.draw(|frame| game.ui(frame))?;
