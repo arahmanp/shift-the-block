@@ -33,10 +33,7 @@ impl Board {
 
         blocks.push(first_block);
 
-        Board {
-            width,
-            blocks,
-        }
+        Board { width, blocks }
     }
 
     /// A method to do shift operation to the most top block.
@@ -49,10 +46,10 @@ impl Board {
     /// There are 3 possibilities of placement operation:
     /// - **If there is only 1 block in the board:** Returns `penalty = 0.0`.
     /// - **If there are 2 or more blocks, and the most top block intersects with block below it:**
-    /// Returns `penalty = Loss / len(B)`, where `len(B)` is the width of the most top block and
-    /// `Loss = len(B) - len(intersection)`.
+    ///   Returns `penalty = Loss / len(B)`, where `len(B)` is the width of the most top block and
+    ///   `Loss = len(B) - len(intersection)`.
     /// - **If there are 2 or more blocks, and the most top block doesn't intersect with block below it:**
-    /// Returns `penalty = 1.0` and player is lost.
+    ///   Returns `penalty = 1.0` and player is lost.
     ///
     /// If penalty is not 1.0 (aka. player is not lost), the part of the most top block which is outside the
     /// intersection will be erased, and the new block will be created with width equal to the intersection length.
@@ -62,19 +59,21 @@ impl Board {
 
             let new_block = GameBlock::new(
                 (0, current_block.start.1 - BLOCK_HEIGHT),
-                (current_block.end.0 - current_block.start.0, current_block.end.1 - BLOCK_HEIGHT),
+                (
+                    current_block.end.0 - current_block.start.0,
+                    current_block.end.1 - BLOCK_HEIGHT,
+                ),
             );
 
             self.blocks.push(new_block);
-            
+
             return 0.0;
         }
 
         let current_block = self.blocks.last().unwrap();
         let prev_block = self.blocks.iter().rev().nth(1).unwrap();
 
-        let (start_current_block, end_current_block) =
-            (current_block.start.0, current_block.end.0);
+        let (start_current_block, end_current_block) = (current_block.start.0, current_block.end.0);
         let (start_prev_block, end_prev_block) = (prev_block.start.0, prev_block.end.0);
 
         let left = cmp::max(start_current_block, start_prev_block);

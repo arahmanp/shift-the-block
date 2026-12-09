@@ -47,11 +47,11 @@ impl Game {
                 KeyCode::Char('q') => self.is_running = false,
                 KeyCode::Enter => {
                     let penalty = self.board.place_block();
-                    
+
                     if penalty == 1.0 {
                         self.is_running = false;
                     }
-                    
+
                     self.player.update_score(penalty);
                     self.frame_delay /= 2;
                 }
