@@ -59,6 +59,8 @@ fn main() -> io::Result<()> {
         sleep(Duration::from_millis(game.frame_delay()));
     }
 
+    terminal.draw(|frame| game.ui(frame))?;
+
     sleep(Duration::from_millis(5000));
 
     terminal::disable_raw_mode()?;
