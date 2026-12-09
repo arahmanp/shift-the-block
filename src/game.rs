@@ -1,8 +1,8 @@
 use crossterm::event::{Event, KeyCode, KeyEventKind};
 use ratatui::{
     Frame,
-    layout::Constraint,
-    widgets::{Block, BorderType, WidgetRef},
+    layout::{Constraint, Layout},
+    widgets::{Block, BorderType, Paragraph, WidgetRef},
 };
 
 use crate::{board::Board, player::Player};
@@ -57,13 +57,23 @@ impl Game {
     pub fn ui(&self, frame: &mut Frame) {
         let area = frame
             .area()
-            .centered_vertically(Constraint::Length(BOARD_HEIGHT + 2))
+            .centered_vertically(Constraint::Length(BOARD_HEIGHT + 3))
             .centered_horizontally(Constraint::Length(BOARD_WIDTH + 2));
 
-        let block = Block::bordered().border_type(BorderType::Rounded);
-        let inner_area = block.inner(area);
+        let area = Layout::vertical([Constraint::Length(1), Constraint::Length(BOARD_HEIGHT + 2)])
+            .split(area);
 
-        frame.render_widget(block, area);
+        let score_area = area[0];
+        let board_area = area[1];
+
+        let block = Block::bordered().border_type(BorderType::Rounded);
+        let inner_area = block.inner(board_area);
+
+        let score_text = format!("Score: {:.2}", self.player.score());
+        let score_text = Paragraph::new(score_text);
+
+        frame.render_widget(block, board_area);
         self.board.render_ref(inner_area, frame.buffer_mut());
+        frame.render_widget(score_text, score_area);
     }
 }
