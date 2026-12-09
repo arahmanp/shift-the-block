@@ -22,10 +22,10 @@ use crate::color_list::COLOR_LIST;
 /// and found term `Block`, it refers to `GameBlock`.
 pub struct GameBlock {
     /// The top-left coordinate of the block.
-    start: (u16, u16),
+    pub start: (u16, u16),
 
     /// The bottom-right coordinate of the block.
-    end: (u16, u16),
+    pub end: (u16, u16),
 
     /// The move direction of the block.
     direction: i16,
@@ -69,26 +69,6 @@ impl GameBlock {
 
         self.start.0 = (start_x as i16 + self.direction) as u16;
         self.end.0 = (end_x as i16 + self.direction) as u16;
-    }
-
-    /// A method to get value of `start`coordinate
-    pub fn start(&self) -> (u16, u16) {
-        self.start
-    }
-
-    /// A method to get value of `end`coordinate
-    pub fn end(&self) -> (u16, u16) {
-        self.end
-    }
-
-    /// A method to get mutable reference to the `start` coordinate
-    pub fn start_mut(&mut self) -> &mut (u16, u16) {
-        &mut self.start
-    }
-
-    /// A method to get mutable reference to the `end` coordinate
-    pub fn end_mut(&mut self) -> &mut (u16, u16) {
-        &mut self.start
     }
 }
 
