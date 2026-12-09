@@ -17,9 +17,6 @@ pub struct Board {
     /// Width of the board.
     width: u16,
 
-    /// Height of the board.
-    height: u16,
-
     /// A vector that contains all blocks.
     blocks: Vec<GameBlock>,
 }
@@ -38,7 +35,6 @@ impl Board {
 
         Board {
             width,
-            height,
             blocks,
         }
     }
